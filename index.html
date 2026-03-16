@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#b35c2e" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Viikkoruoat" />
+    <title>Viikkoruoat</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">6 viikon ruokalista</p>
+        <h1>Viikkoruoat</h1>
+        <p class="hero-copy">
+          Selaa viikon ruokia ja tarkista samalla valmis kauppalista.
+        </p>
+        <div class="mobile-note">
+          Lisää tämä iPhonen kotinäyttöön Safarissa: <strong>Jaa → Lisää Koti-valikkoon</strong>.
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="week-nav" aria-label="Viikon valinta">
+          <div id="week-buttons" class="week-buttons"></div>
+        </aside>
+
+        <section class="content-card">
+          <div class="content-head">
+            <div>
+              <p class="section-label">Ruokalista</p>
+              <h2 id="week-title">Viikko 1</h2>
+            </div>
+            <a
+              id="recipe-link"
+              class="recipe-link hidden"
+              href="#"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Avaa resepti
+            </a>
+          </div>
+
+          <div class="grid">
+            <section>
+              <h3>Tämän viikon ruoat</h3>
+              <div id="meals" class="meals"></div>
+            </section>
+
+            <section>
+              <h3>Kauppalista</h3>
+              <div id="shopping-list" class="shopping-list"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

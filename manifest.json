@@ -1,0 +1,19 @@
+{
+  "name": "Viikkoruoat",
+  "short_name": "Viikkoruoat",
+  "description": "Kuuden viikon ruokalista ja kauppalistat puhelimeen.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f1e8",
+  "theme_color": "#b35c2e",
+  "lang": "fi",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

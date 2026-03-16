@@ -1,0 +1,258 @@
+:root {
+  --bg: #f7f1e8;
+  --bg-accent: #efe2cd;
+  --card: rgba(255, 252, 247, 0.92);
+  --card-strong: #fffaf2;
+  --text: #2f241d;
+  --muted: #6a5a4e;
+  --primary: #b35c2e;
+  --primary-dark: #8d451e;
+  --line: rgba(92, 63, 45, 0.12);
+  --shadow: 0 24px 60px rgba(73, 45, 23, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.7), transparent 28%),
+    linear-gradient(135deg, var(--bg), var(--bg-accent));
+}
+
+.page-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px 56px;
+}
+
+.hero {
+  margin-bottom: 28px;
+}
+
+.eyebrow,
+.section-label {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.7rem);
+  line-height: 0.95;
+  margin-bottom: 16px;
+}
+
+.hero-copy {
+  max-width: 56ch;
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+.mobile-note {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 250, 242, 0.8);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+}
+
+.week-nav,
+.content-card {
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.week-nav {
+  padding: 18px;
+  align-self: start;
+  position: sticky;
+  top: 20px;
+}
+
+.week-buttons {
+  display: grid;
+  gap: 10px;
+}
+
+.week-button {
+  border: 0;
+  border-radius: 18px;
+  padding: 14px 16px;
+  text-align: left;
+  background: var(--card-strong);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.week-button:hover,
+.week-button:focus-visible {
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.week-button.active {
+  background: var(--primary);
+  color: #fff7f1;
+}
+
+.content-card {
+  padding: 28px;
+}
+
+.content-head {
+  display: flex;
+  gap: 16px;
+  align-items: start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.recipe-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 12px 18px;
+  background: var(--text);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.recipe-link.hidden {
+  display: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: 28px;
+}
+
+.meals,
+.shopping-list {
+  display: grid;
+  gap: 16px;
+}
+
+.meal-card,
+.shopping-category {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.meal-card {
+  padding: 18px;
+}
+
+.meal-card h4 {
+  margin-bottom: 8px;
+  font-size: 1.04rem;
+}
+
+.meal-meta {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.shopping-category {
+  overflow: hidden;
+}
+
+.shopping-category h4 {
+  margin: 0;
+  padding: 14px 18px;
+  background: rgba(179, 92, 46, 0.08);
+}
+
+.shopping-category ul {
+  list-style: none;
+  margin: 0;
+  padding: 14px 18px 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.shopping-category li {
+  display: flex;
+  gap: 10px;
+  align-items: start;
+  color: var(--text);
+}
+
+.shopping-category input {
+  margin-top: 3px;
+  accent-color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .layout,
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .week-nav {
+    position: static;
+  }
+
+  .week-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: 24px 14px 40px;
+  }
+
+  .content-card,
+  .week-nav {
+    border-radius: 22px;
+  }
+
+  .content-head {
+    flex-direction: column;
+  }
+
+  .week-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .meal-card,
+  .shopping-category h4,
+  .shopping-category ul {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
