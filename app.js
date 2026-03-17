@@ -19,6 +19,9 @@ const lightModal = document.querySelector("#light-modal");
 const closeLightModalButton = document.querySelector("#close-light-modal");
 const lightModalTitle = document.querySelector("#light-modal-title");
 const lightModalSummary = document.querySelector("#light-modal-summary");
+const openGuideButton = document.querySelector("#open-guide");
+const guideModal = document.querySelector("#guide-modal");
+const closeGuideModalButton = document.querySelector("#close-guide-modal");
 const nutritionData = window.mealNutritionData || { ingredients: {}, unitWeights: {} };
 
 const shoppingOrder = [
@@ -637,6 +640,14 @@ closeLightModalButton.addEventListener("click", () => {
   lightModal.close();
 });
 
+openGuideButton.addEventListener("click", () => {
+  guideModal.showModal();
+});
+
+closeGuideModalButton.addEventListener("click", () => {
+  guideModal.close();
+});
+
 mealModal.addEventListener("click", (event) => {
   const rect = mealModal.getBoundingClientRect();
   const clickedBackdrop =
@@ -660,6 +671,19 @@ lightModal.addEventListener("click", (event) => {
 
   if (clickedBackdrop) {
     lightModal.close();
+  }
+});
+
+guideModal.addEventListener("click", (event) => {
+  const rect = guideModal.getBoundingClientRect();
+  const clickedBackdrop =
+    event.clientX < rect.left ||
+    event.clientX > rect.right ||
+    event.clientY < rect.top ||
+    event.clientY > rect.bottom;
+
+  if (clickedBackdrop) {
+    guideModal.close();
   }
 });
 

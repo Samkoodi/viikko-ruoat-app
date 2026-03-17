@@ -19,20 +19,9 @@
         <p class="hero-copy">
           Selaa viikon ruokia ja tarkista samalla valmis kauppalista.
         </p>
-        <div class="hero-guide">
-          <p>
-            Valitse viikko vasemmalta ja avaa ruokalaji painamalla ruokakorttia.
-          </p>
-          <p>
-            Ruokakortista näet reseptin, raaka-aineet, makrot per 100 g ja mahdollisen kevytversion.
-          </p>
-          <p>
-            Kauppalistassa voit merkitä tuotteet kerätyiksi vasemman puolen rastilla tai jo kotona oleviksi oikean reunan punaisella merkillä.
-          </p>
-          <p>
-            Pienistä ruokaikoneista näet nopeasti mihin ruokiin ainesosa kuuluu, ja niitä painamalla avaat kyseisen ruoan tiedot.
-          </p>
-        </div>
+        <button id="open-guide" class="guide-button" type="button">
+          Avaa käyttöohje
+        </button>
         <div class="mobile-note">
           Lisää tämä iPhonen kotinäyttöön Safarissa: <strong>Jaa → Lisää Koti-valikkoon</strong>.
         </div>
@@ -130,6 +119,27 @@
           <h4>Miten kevennät ruokaa</h4>
           <p id="light-modal-summary"></p>
         </section>
+      </article>
+    </dialog>
+
+    <dialog id="guide-modal" class="meal-modal">
+      <article class="modal-card">
+        <button
+          id="close-guide-modal"
+          class="close-modal"
+          type="button"
+          aria-label="Sulje käyttöohje"
+        >
+          Sulje
+        </button>
+        <p class="section-label">Käyttöohje</p>
+        <h3>Näin käytät ruokalistaa</h3>
+        <div class="guide-popup">
+          <p>Valitse viikko vasemmalta ja avaa ruokalaji painamalla ruokakorttia.</p>
+          <p>Ruokakortista näet reseptin, raaka-aineet, makrot per 100 g ja mahdollisen kevytversion.</p>
+          <p>Kauppalistassa voit merkitä tuotteet kerätyiksi vasemman puolen rastilla tai jo kotona oleviksi oikean reunan punaisella merkillä.</p>
+          <p>Pienistä ruokaikoneista näet nopeasti mihin ruokiin ainesosa kuuluu, ja niitä painamalla avaat kyseisen ruoan tiedot.</p>
+        </div>
       </article>
     </dialog>
 
