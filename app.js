@@ -371,12 +371,15 @@ function renderWeekButtons() {
 }
 
 function createMealCard(meal) {
+  const card = document.createElement("article");
+  card.className = "meal-card";
+  if (meal.hasLightVersion) {
+    card.classList.add("has-corner-note");
+  }
+
   const button = document.createElement("button");
   button.type = "button";
-  button.className = "meal-card meal-button";
-  if (meal.hasLightVersion) {
-    button.classList.add("has-corner-note");
-  }
+  button.className = "meal-button";
   button.setAttribute("aria-label", `Avaa ruoka ${meal.name}`);
   button.addEventListener("click", () => openMealModal(meal));
 
@@ -408,13 +411,15 @@ function createMealCard(meal) {
       event.stopPropagation();
       openLightModal(meal);
     });
-    button.appendChild(corner);
+    card.appendChild(corner);
   }
 
   content.append(heading, paragraph, macroLine);
   button.append(illustration, content);
 
-  return button;
+  card.appendChild(button);
+
+  return card;
 }
 
 function renderMeals() {
