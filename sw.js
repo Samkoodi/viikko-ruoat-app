@@ -1,4 +1,4 @@
-const CACHE_NAME = "viikkoruoat-v7";
+const CACHE_NAME = "viikkoruoat-v8";
 const ASSETS = [
   "./",
   "./index.html",
