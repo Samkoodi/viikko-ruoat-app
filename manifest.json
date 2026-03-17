@@ -1,7 +1,7 @@
 {
-  "name": "Viikkoruoat",
-  "short_name": "Viikkoruoat",
-  "description": "Kuuden viikon ruokalista ja kauppalistat puhelimeen.",
+  "name": "Chef Samin 6 viikon arkiruokalista",
+  "short_name": "Chef Samin",
+  "description": "Chef Samin kuuden viikon arkiruokalista ja kauppalistat puhelimeen.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f7f1e8",

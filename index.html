@@ -6,19 +6,33 @@
     <meta name="theme-color" content="#b35c2e" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Viikkoruoat" />
-    <title>Viikkoruoat</title>
+    <meta name="apple-mobile-web-app-title" content="Chef Samin" />
+    <title>Chef Samin 6 viikon arkiruokalista</title>
     <link rel="manifest" href="./manifest.json" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <div class="page-shell">
       <header class="hero">
-        <p class="eyebrow">6 viikon ruokalista</p>
-        <h1>Viikkoruoat</h1>
+        <p class="eyebrow">Chef Samin 6 viikon ruokalista</p>
+        <h1>Chef Samin 6 viikon arkiruokalista</h1>
         <p class="hero-copy">
           Selaa viikon ruokia ja tarkista samalla valmis kauppalista.
         </p>
+        <div class="hero-guide">
+          <p>
+            Valitse viikko vasemmalta ja avaa ruokalaji painamalla ruokakorttia.
+          </p>
+          <p>
+            Ruokakortista näet reseptin, raaka-aineet, makrot per 100 g ja mahdollisen kevytversion.
+          </p>
+          <p>
+            Kauppalistassa voit merkitä tuotteet kerätyiksi vasemman puolen rastilla tai jo kotona oleviksi oikean reunan punaisella merkillä.
+          </p>
+          <p>
+            Pienistä ruokaikoneista näet nopeasti mihin ruokiin ainesosa kuuluu, ja niitä painamalla avaat kyseisen ruoan tiedot.
+          </p>
+        </div>
         <div class="mobile-note">
           Lisää tämä iPhonen kotinäyttöön Safarissa: <strong>Jaa → Lisää Koti-valikkoon</strong>.
         </div>
@@ -61,6 +75,66 @@
       </main>
     </div>
 
+    <dialog id="meal-modal" class="meal-modal">
+      <article class="modal-card">
+        <button id="close-modal" class="close-modal" type="button" aria-label="Sulje">
+          Sulje
+        </button>
+        <p class="section-label">Ruoka</p>
+        <h3 id="modal-title">Ruokalaji</h3>
+        <div id="modal-tags" class="modal-tags"></div>
+        <section class="modal-section">
+          <h4>Sisältö</h4>
+          <p id="modal-details"></p>
+        </section>
+        <section class="modal-section">
+          <h4>Makrot / 100 g</h4>
+          <p id="modal-macros" class="modal-macros"></p>
+        </section>
+        <section class="modal-section">
+          <h4>Raaka-aineet</h4>
+          <ul id="modal-ingredients" class="modal-ingredients"></ul>
+        </section>
+        <section class="modal-section">
+          <h4>Resepti</h4>
+          <ol id="modal-steps" class="modal-steps"></ol>
+          <p id="modal-recipe-empty" class="modal-empty">
+            Reseptiohje lisätään tähän seuraavassa vaiheessa.
+          </p>
+          <a
+            id="modal-recipe-link"
+            class="recipe-link hidden"
+            href="#"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Avaa reseptilähde
+          </a>
+        </section>
+      </article>
+    </dialog>
+
+    <dialog id="light-modal" class="meal-modal">
+      <article class="modal-card light-modal-card">
+        <button
+          id="close-light-modal"
+          class="close-modal"
+          type="button"
+          aria-label="Sulje kevytversio"
+        >
+          Sulje
+        </button>
+        <p class="section-label">Kevytversio</p>
+        <h3 id="light-modal-title">Kevytversio</h3>
+        <section class="modal-section">
+          <h4>Miten kevennät ruokaa</h4>
+          <p id="light-modal-summary"></p>
+        </section>
+      </article>
+    </dialog>
+
+    <script src="./ruokalista-data.js"></script>
+    <script src="./nutrition-data.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>

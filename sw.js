@@ -1,9 +1,11 @@
-const CACHE_NAME = "viikkoruoat-v1";
+const CACHE_NAME = "viikkoruoat-v7";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./ruokalista-data.js",
+  "./nutrition-data.js",
   "./manifest.json",
   "./icon.svg",
 ];
